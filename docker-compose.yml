@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: trips
+      POSTGRES_USER: trips
+      POSTGRES_PASSWORD: trips
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trips -d trips"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mocks:
+    build: ./mocks
+    ports:
+      - "8081:8081"
+
+  orchestrator:
+    build: ./orchestrator
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/trips
+      DB_USER: trips
+      DB_PASSWORD: trips
+      MOCKS_URL: http://mocks:8081
+    depends_on:
+      db:
+        condition: service_healthy
+      mocks:
+        condition: service_started
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - orchestrator
+
+volumes:
+  pgdata:
