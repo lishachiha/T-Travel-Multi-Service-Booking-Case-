@@ -1,0 +1,16 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/trips}
+    username: ${DB_USER:trips}
+    password: ${DB_PASSWORD:trips}
+  flyway:
+    enabled: true
+orchestrator:
+  mocks-url: ${MOCKS_URL:http://localhost:8081}
+  max-attempts: 5
+  lease-seconds: 15
+  connect-timeout-ms: 2000
+  read-timeout-ms: ${READ_TIMEOUT_MS:3000}
+  decision-timeout-seconds: ${DECISION_TIMEOUT_SECONDS:120}
