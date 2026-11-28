@@ -1,0 +1,2 @@
+orchestrator:
+  mocks-url: http://localhost:8080
