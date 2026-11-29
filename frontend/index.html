@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffdd2d">
+  <title>T-Travel — поездка без лишних забот</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="T-Travel">
+      <span class="brand-mark">Т</span><span>T-Travel</span>
+    </a>
+    <div class="topbar-right"><span class="live-dot"></span><span id="connectionLabel">Проверяем соединение</span></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel booking-panel">
+        <div class="eyebrow">ПЛАНИРОВАНИЕ ПОЕЗДКИ</div>
+        <h1>Куда отправимся?</h1>
+        <p class="muted">Соберите поездку — мы оформим услуги в одном заказе.</p>
+        <form id="bookingForm">
+          <label for="city">Город назначения</label>
+          <input id="city" name="city" value="Париж" maxlength="100" required placeholder="Например, Париж">
+
+          <div class="field-grid">
+            <div><label for="dateFrom">Вылет</label><input id="dateFrom" name="dateFrom" type="date" required></div>
+            <div><label for="dateTo">Возвращение</label><input id="dateTo" name="dateTo" type="date" required></div>
+          </div>
+
+          <label for="flightOption">Перелёт</label>
+          <select id="flightOption" name="flightOption"><option value="0">Загрузка вариантов…</option></select>
+
+          <label for="hotelOption">Отель</label>
+          <select id="hotelOption" name="hotelOption"><option value="0">Загрузка вариантов…</option></select>
+
+          <div class="extras">
+            <label class="check-row"><input id="insurance" type="checkbox" checked><span class="fake-check"></span><span><b>Страховка</b><small>Дополнительная защита в поездке</small></span></label>
+            <label class="check-row"><input id="transfer" type="checkbox" checked><span class="fake-check"></span><span><b>Трансфер</b><small>Встреча и дорога до отеля</small></span></label>
+          </div>
+          <button class="btn btn-primary btn-wide" id="createButton" type="submit"><span>Оформить поездку</span><span>→</span></button>
+          <p class="form-note">Повторная отправка с тем же ключом не создаёт второй заказ.</p>
+        </form>
+      </section>
+
+      <section class="panel recent-panel">
+        <div class="section-head"><h2>Последние заказы</h2><button class="icon-btn" id="reloadOrders" title="Обновить список">↻</button></div>
+        <div id="ordersList" class="orders-list"><div class="empty-small">Загружаем заказы…</div></div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <section class="welcome panel" id="welcome">
+        <div class="welcome-copy">
+          <div class="eyebrow">ВАША ПОЕЗДКА — ПОД КОНТРОЛЕМ</div>
+          <h2>Один заказ.<br><span>Все услуги.</span></h2>
+          <p class="muted">Следите за оформлением каждого этапа в реальном времени. Если поставщик откажет, система покажет дальнейшие варианты.</p>
+          <div class="welcome-pills"><span>Перелёт</span><span>Отель</span><span>Страховка</span><span>Трансфер</span></div>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="plane">✈</div><div class="art-caption">LET’S GO</div></div>
+      </section>
+
+      <section class="panel order-panel" id="orderPanel" hidden>
+        <div class="order-top">
+          <div><div class="eyebrow">УПРАВЛЕНИЕ ЗАКАЗОМ</div><div class="order-id-line">Заказ <span id="orderId">—</span><button class="copy-btn" id="copyOrderId" title="Скопировать ID">Копировать</button></div></div>
+          <div class="total-block"><small>Итого</small><strong id="orderTotal">—</strong></div>
+        </div>
+        <div class="status-banner" id="statusBanner"><span class="status-indicator"></span><div><strong id="orderStatus">—</strong><small id="statusDescription">Обновляем статус…</small></div></div>
+        <div class="section-head steps-heading"><h2>Этапы оформления</h2><span class="muted" id="stepsProgress"></span></div>
+        <div id="stepsList" class="steps-list"></div>
+        <div id="decisionBox"></div>
+        <div class="section-head events-heading"><h2>История событий</h2><span class="muted">Обновляется автоматически</span></div>
+        <ol id="eventsList" class="events-list"></ol>
+        <div class="order-footer"><span id="updatedAt">—</span><div class="footer-actions"><button class="btn btn-secondary" id="refreshOrder">Обновить</button><button class="btn btn-danger" id="cancelOrder" hidden>Отменить заказ</button></div></div>
+      </section>
+
+      <section class="panel demo-panel">
+        <div class="section-head demo-title"><div><div class="eyebrow">ДЛЯ ДЕМОНСТРАЦИИ</div><h2>Сценарии поставщиков</h2></div><span class="demo-badge">MOCK API · 8081</span></div>
+        <p class="muted demo-description">Выберите поведение поставщика, чтобы проверить обработку ошибок, задержек и повторных запросов оркестратором.</p>
+        <div id="mockModes" class="mock-grid">
+          <div class="empty-small">Загружаем режимы моков…</div>
+        </div>
+        <div class="demo-actions"><button class="btn btn-secondary" id="retryRequest">Повторить последний запрос</button><button class="btn btn-ghost" id="resetMocks">Сбросить режимы</button><span id="mockHint" class="muted"></span></div>
+        <div id="capabilityNote" class="capability-note"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./config.js"></script>
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
